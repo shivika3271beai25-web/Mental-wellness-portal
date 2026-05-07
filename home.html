@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">🌸 MindWell</div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#spin-wheel" class="nav-link">Daily Positivity</a></li>
+                <li><a href="#quiz" class="nav-link">Wellness Check</a></li>
+                <li><a href="#help" class="nav-link">Get Help</a></li>
+                <!-- <li><a href="index.html" class="nav-link logout">Logout</a></li> -->
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Your Mental Wellness Journey</h1>
+            <p>Taking care of your mental health is not a luxury, it's a necessity</p>
+            <button class="btn-primary" onclick="scrollToSection('stats')">Learn More</button>
+        </div>
+    </section>
+
+    <!-- Mental Health Information -->
+    <section id="stats" class="info-section">
+        <div class="container">
+            <h2>Understanding Mental Health</h2>
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3>What is Mental Health?</h3>
+                    <p>Mental health encompasses our emotional, psychological, and social well-being. It affects how we
+                        think, feel, and act, influencing our ability to handle stress, relate to others, and make
+                        choices.</p>
+                </div>
+                <div class="info-card">
+                    <h3>Why It Matters</h3>
+                    <p>Good mental health is essential at every stage of life. It helps us realize our full potential,
+                        cope with life's stresses, work productively, and contribute meaningfully to our communities.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-container">
+                <h2>Mental Health Statistics 2024</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">1 in 4</div>
+                        <p>People worldwide experience mental health issues each year</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">970M</div>
+                        <p>People globally living with mental disorders</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">280M</div>
+                        <p>People affected by depression worldwide</p>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">60%</div>
+                        <p>Of people with mental illness didn't receive treatment last year</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Common Issues -->
+            <div class="issues-section">
+                <h2>Common Mental Health Challenges</h2>
+                <div class="issues-grid">
+                    <div class="issue-card">
+                        <div class="issue-icon">😰</div>
+                        <h3>Anxiety Disorders</h3>
+                        <p>Affects 301 million people globally. Characterized by excessive fear and worry.</p>
+                    </div>
+                    <div class="issue-card">
+                        <div class="issue-icon">😔</div>
+                        <h3>Depression</h3>
+                        <p>Leading cause of disability. Impacts mood, energy, and daily functioning.</p>
+                    </div>
+                    <div class="issue-card">
+                        <div class="issue-icon">😴</div>
+                        <h3>Sleep Disorders</h3>
+                        <p>50-70 million adults have sleep disorders, affecting mental and physical health.</p>
+                    </div>
+                    <div class="issue-card">
+                        <div class="issue-icon">💭</div>
+                        <h3>Stress</h3>
+                        <p>77% of people experience stress that affects physical health.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spin Wheel Section -->
+    <section id="spin-wheel" class="wheel-section">
+        <div class="container">
+            <h2>Daily Dose of Positivity</h2>
+            <p>Spin the wheel for your positive thought of the moment!</p>
+            <div class="wheel-container">
+                <div class="wheel" id="wheel">
+                    <div class="wheel-inner">
+                        <div class="wheel-segment" style="--i:1">💝</div>
+                        <div class="wheel-segment" style="--i:2">🌟</div>
+                        <div class="wheel-segment" style="--i:3">🌈</div>
+                        <div class="wheel-segment" style="--i:4">✨</div>
+                        <div class="wheel-segment" style="--i:5">🦋</div>
+                        <div class="wheel-segment" style="--i:6">🌸</div>
+                        <div class="wheel-segment" style="--i:7">🌺</div>
+                        <div class="wheel-segment" style="--i:8">💫</div>
+                    </div>
+                </div>
+                <button class="spin-btn" onclick="spinWheel()">Spin for Positivity!</button>
+            </div>
+            <div class="thought-display" id="thoughtDisplay">
+                <p>Click the button to receive your positive thought!</p>
+            </div>
+        </div>
+    </section>
+    <!--Breathing-->
+    <section class="breathing-section">
+    <div class="container">
+        <h2>Guided Breathing</h2>
+        <p>Take a moment to relax and follow the rhythm</p>
+
+        <div class="breathing-box">
+            <div id="breathText">Click Start</div>
+            <button class="btn-primary" onclick="startBreathing()">Start Breathing</button>
+            <button class="btn-outline" onclick="stopBreathing()">Stop</button>
+        </div>
+    </div>
+</section>
+<!--GAME-->
+<section class="guess-section">
+  <div class="container">
+    <h2>🎯 Guess the Number (1–50)</h2>
+    <p>Try to guess the number in minimum attempts</p>
+
+    <div class="guess-box">
+      <input type="number" id="guessInput" placeholder="Enter number (1-50)" min="1" max="50">
+      
+      <button class="btn-primary" onclick="checkGuess()">Guess</button>
+      <button class="btn-stop" onclick="resetGame()">Reset</button>
+
+      <p id="guessResult">Start guessing...</p>
+      <p id="attemptsText"></p>
+    </div>
+  </div>
+</section>
+
+    <section class="music-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Music for Your Mind</h2>
+                <p>Find your calm, focus, and inner peace with our curated music collections</p>
+            </div>
+
+            <div class="music-categories">
+                <!-- Lo-fi Music -->
+                <div class="music-card lo-fi">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+                        </svg>
+                    </div>
+                    <h3>Lo-fi Beats</h3>
+                    <p>Chill vibes for studying and relaxing</p>
+                    <div class="play-button">
+                        <span>▶</span>
+                    </div>
+                    <div class="tracks">
+                        <span class="track">🌙 Midnight Study</span>
+                        <span class="track">☕ Coffee Shop Vibes</span>
+                        <span class="track">🌧️ Rainy Days</span>
+                    </div>
+                </div>
+
+                <!-- Calming Music -->
+                <div class="music-card calming">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" />
+                        </svg>
+                    </div>
+                    <h3>Calming Waves</h3>
+                    <p>Gentle sounds for deep meditation</p>
+                    <div class="play-button">
+                        <span>▶</span>
+                    </div>
+                    <div class="tracks">
+                        <span class="track">🌊 Ocean Breath</span>
+                        <span class="track">🍃 Forest Whispers</span>
+                        <span class="track">✨ Starlight Calm</span>
+                    </div>
+                </div>
+
+                <!-- Focus Music -->
+                <div class="music-card focus">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M3 13h2v-2H3v2zm0 4h2v-2H3v2zm0-8h2V7H3v2zm4 4h14v-2H7v2zm0 4h14v-2H7v2zM7 7v2h14V7H7z" />
+                        </svg>
+                    </div>
+                    <h3>Deep Focus</h3>
+                    <p>Instrumental tracks for productivity</p>
+                    <div class="play-button">
+                        <span>▶</span>
+                    </div>
+                    <div class="tracks">
+                        <span class="track">⚡ Brainwave Alpha</span>
+                        <span class="track">📚 Study Flow</span>
+                        <span class="track">🎯 Laser Focus</span>
+                    </div>
+                </div>
+
+                <!-- Nature Sounds -->
+                <div class="music-card nature">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M22.61 18.99l-9.08-9.08c-.39-.39-1.02-.39-1.41 0l-9.08 9.08c-.39.39-.39 1.02 0 1.41l9.08 9.08c.39.39 1.02.39 1.41 0l9.08-9.08c.39-.39.39-1.02 0-1.41zM12.9 17.9l4.67-4.68-4.67-4.67-4.68 4.67 4.68 4.68h.01z" />
+                        </svg>
+                    </div>
+                    <h3>Nature's Embrace</h3>
+                    <p>Pure ambient sounds from nature</p>
+                    <div class="play-button">
+                        <span>▶</span>
+                    </div>
+                    <div class="tracks">
+                        <span class="track">🌲 Pine Forest</span>
+                        <span class="track">🐦 Morning Birds</span>
+                        <span class="track">💧 Gentle Stream</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="music-features">
+                <div class="feature">
+                    <h4>✨ No Ads</h4>
+                    <p>Unlimited listening without interruptions</p>
+                </div>
+                <div class="feature">
+                    <h4>⏰ Timers</h4>
+                    <p>Set sleep or focus timers easily</p>
+                </div>
+                <div class="feature">
+                    <h4>📱 Offline</h4>
+                    <p>Download for offline meditation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Section -->
+    <section id="quiz" class="quiz-section">
+        <div class="container">
+            <h2>Mental Wellness Check</h2>
+            <p>Take this quick assessment to check in with yourself</p>
+            <div class="quiz-container" id="quizContainer">
+                <div class="quiz-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                </div>
+                <div class="quiz-content">
+                    <h3 id="questionText">Ready to start your wellness check?</h3>
+                    <div id="answerOptions"></div>
+                    <div class="quiz-controls">
+                        <button class="btn-secondary" onclick="startQuiz()" id="startBtn">Start Quiz</button>
+                        <button class="btn-secondary" onclick="nextQuestion()" id="nextBtn"
+                            style="display:none;">Next</button>
+                    </div>
+                </div>
+                <div class="quiz-result" id="quizResult" style="display:none;">
+                    <h3>Your Wellness Score</h3>
+                    <div class="score-circle">
+                        <span id="scoreDisplay">0</span>
+                    </div>
+                    <p id="resultMessage"></p>
+                    <button class="btn-primary" onclick="resetQuiz()">Retake Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Help Section -->
+    <section id="help" class="help-section">
+        <div class="container">
+            <h2>Professional Support</h2>
+            <p>You don't have to face challenges alone. Help is available.</p>
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-icon">👨‍⚕️</div>
+                    <h3>Find a Therapist</h3>
+                    <p>Connect with licensed mental health professionals in your area</p>
+                    <button class="btn-outline">Search Now</button>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">📞</div>
+                    <h3>Crisis Helpline</h3>
+                    <p>24/7 support available when you need it most</p>
+                    <div class="helpline-number">988</div>
+                    <p class="small-text">Suicide & Crisis Lifeline</p>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">💬</div>
+                    <h3>Online Counseling</h3>
+                    <p>Access professional support from the comfort of your home</p>
+                    <button class="btn-outline">Learn More</button>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">👥</div>
+                    <h3>Support Groups</h3>
+                    <p>Join communities of people who understand your journey</p>
+                    <button class="btn-outline">Find Groups</button>
+                </div>
+            </div>
+            <div class="emergency-banner">
+                <p><strong>In case of emergency:</strong> If you're in immediate danger, please call 911 or go to your
+                    nearest emergency room.</p>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 MindWell. Taking steps towards better mental health.</p>
+        </div>
+    </footer>
+
+    <script src="script1.js"></script>
+</body>
+
+</html>

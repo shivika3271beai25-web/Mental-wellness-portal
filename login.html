@@ -1,0 +1,126 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Mental Health Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="logo">
+                <h1>🌸 MindWell</h1>
+                <p>Your Mental Wellness Companion</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <input type="text" id="username" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-primary">Sign Up</button>
+            </form>
+            <div class="login-footer">
+                <p>Don't have an account? <a href="#">Sign up</a></p>
+                <p><a href="#">Forgot password?</a></p>
+            </div>
+        </div>
+    </div>
+    <div class="login-container">
+  <div class="login-box">
+
+    <div class="logo">
+      <h1>🌸 MindWell</h1>
+      <p>Login to continue</p>
+    </div>
+
+    <form onsubmit="loginUser(event)">
+      <div class="form-group">
+        <input type="email" id="loginEmail" placeholder="Email" required>
+      </div>
+
+      <div class="form-group">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+      </div>
+
+      <button class="btn-primary" type="submit">Login</button>
+    </form>
+
+    <div class="login-footer">
+      <a href="signup.html">Sign Up</a> |
+      <a href="forgot.html">Forgot Password?</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="script1.js"></script>
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            window.location.href = 'home.html';
+        }); 
+    </script>
+    
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Guest Access</title>
+
+    <!-- Your Existing CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="login-box">
+
+            <!-- Logo -->
+            <div class="logo">
+                <h1>🌸 MindWell</h1>
+                <p>Your Mental Wellness Companion</p>
+            </div>
+
+            <!-- Guest Section -->
+            <div class="guest-content">
+
+                <h2>Welcome Guest ✨</h2>
+
+                <p class="guest-text">
+                    Explore calming activities, breathing exercises,
+                    relaxing music, positivity tools, and wellness games.
+                </p>
+
+                <!-- Guest Button -->
+                <button class="btn-primary" onclick="enterGuest()">
+                    Enter as Guest
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function enterGuest() {
+
+            alert("Welcome to MindWell 🌸");
+
+            // Redirect to your homepage
+            window.location.href = "home.html";
+        }
+    </script>
+
+</body>
+
+</html>
